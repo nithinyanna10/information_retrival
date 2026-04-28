@@ -8,8 +8,8 @@ __pycache__/
 # Hugging Face / embeddings (large; download via scripts)
 legal_ir_solution/models/
 
-# Built indices (large)
-legal_ir_solution/artifacts/*.pkl
+# Built indices (BM25 / dense mmap / pickles; large — rebuild locally)
+legal_ir_solution/artifacts/
 
 # Kaggle CSVs too large for GitHub (fetch from competition)
 llm-agentic-legal-information-retrieval/laws_de.csv
