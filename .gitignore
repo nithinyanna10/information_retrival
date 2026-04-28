@@ -1,0 +1,20 @@
+# Python / venv
+**/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Hugging Face / embeddings (large; download via scripts)
+legal_ir_solution/models/
+
+# Built indices (large)
+legal_ir_solution/artifacts/*.pkl
+
+# Kaggle CSVs too large for GitHub (fetch from competition)
+llm-agentic-legal-information-retrieval/laws_de.csv
+llm-agentic-legal-information-retrieval/court_considerations.csv
+
+# Local IDE
+.claude/
+.DS_Store
