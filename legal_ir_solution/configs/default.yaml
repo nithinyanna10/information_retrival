@@ -1,0 +1,71 @@
+artifacts:
+  bm25_dir: artifacts/bm25
+  cooccurrence_path: artifacts/cooccurrence.pkl
+  dense_dir: artifacts/dense
+data:
+  chunksize: 50000
+  corpus_cache: artifacts/corpus.pkl
+  court_path: data/court_considerations.csv
+  laws_path: data/laws_de.csv
+  test_path: data/test.csv
+  train_path: data/train.csv
+  val_path: data/val.csv
+dense:
+  backup_model: models/intfloat--multilingual-e5-large
+  batch_size: 64
+  device: mps
+  embedding_dim: 1024
+  index_type: ivf
+  ivf_nlist: 2048
+  ivf_nprobe: 128
+  max_length: 512
+  model: models/BAAI--bge-m3
+  normalize: true
+  use_dense: true
+  use_sparse: true
+logging:
+  level: INFO
+reranker:
+  batch_size: 16
+  device: mps
+  enabled: true
+  model: models/BAAI--bge-reranker-v2-m3
+  top_k: 50
+retrieval:
+  bm25_top_k: 100
+  dense_top_k: 100
+  mode: hybrid
+  rrf_bm25_weight: 1.0
+  rrf_dense_weight: 1.0
+  rrf_k: 60
+  translation_model: models/Helsinki-NLP--opus-mt-en-de
+  use_translation: true
+selection:
+  cooccurrence_boost: true
+  cooccurrence_max_add: 3
+  cooccurrence_min_count: 3
+  max_citations: 10
+  min_score: 0.1
+  threshold_ratio: 0.82
+tune:
+  max_citations_range:
+  - 5
+  - 7
+  - 8
+  - 10
+  - 12
+  - 15
+  reranker_top_k_range:
+  - 30
+  - 50
+  - 75
+  threshold_ratios:
+  - 0.65
+  - 0.7
+  - 0.75
+  - 0.8
+  - 0.82
+  - 0.85
+  - 0.88
+  - 0.9
+  - 0.93
